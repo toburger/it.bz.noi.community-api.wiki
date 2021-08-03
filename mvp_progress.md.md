@@ -21,16 +21,18 @@ There are some things to consider/fix:
    <br>**Solution**     
    By replacing the host name with the service host name the SSL certificate validation also works!
 
-4. [ ] For a stable route domain naming register your own API Gateway with a custom domain to have more control over the domain/URL.
-
-5. [ ] At the moment EVERY call to the Navision service works. This has to be tuned down and maybe even whitelisted.
-
 6. [x] The result set is too big for [certain requests](https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/accounts) and AWS Lambda throws an internal error: Response payload size exceeded maximum allowed payload size (6291556 bytes)    
    <br>**Solution**        
    Looks like there exists no solution and this is a hard limit of the AWS Lambda response. See [here](https://stackoverflow.com/a/46298295/2090109) and [here](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)    
    We are talking about a response size of 6 MBs, which is way too big for any sensible REST call!    
    *I will not fix this "error", instead I will return a 413 HTTP response if the response size is over a certain threshold value, telling the consumer that the response size is too big.*    
    Other solutions are listed in the following [blog post](https://theburningmonk.com/2020/04/hit-the-6mb-lambda-payload-limit-heres-what-you-can-do/)
+
+### Needs to be done/defined by NOI
+
+4. [ ] For a stable route domain naming register your own API Gateway with a custom domain to have more control over the domain/URL.
+
+5. [ ] At the moment EVERY call to the Navision service works. This has to be tuned down and maybe even whitelisted.
 
 7. [ ] CORS is not enabled     
    This can be easily fixed by configuring the API Gateway, but for better control over the applications that have access to the service we could/should specify the `Access-Control-Allow-Origin`
