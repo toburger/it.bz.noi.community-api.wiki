@@ -4,9 +4,15 @@ The service is now working (https://jes8u0qin8.execute-api.eu-central-1.amazonaw
 
 There are some things to consider/fix:
 
-* The Lambda API Gateway is not specified with a catch all path variable (https://aws.amazon.com/de/blogs/aws/api-gateway-update-new-features-simplify-api-development/). At the moment only the root request works and no request to the collections is supported which renders the service quite useless ATM. This needs to be fixed and I am investigating on how to fix this (minor?) routing problem.
+1. [x] The Lambda API Gateway is not specified with a catch all path variable (https://aws.amazon.com/de/blogs/aws/api-gateway-update-new-features-simplify-api-development/). At the moment only the root request works and no request to the collections is supported which renders the service quite useless ATM. This needs to be fixed and I am investigating on how to fix this (minor?) routing problem.
   A call to a sub path gives a "Missing Authentication Token" error. I think it is because the sub path is not handled by the function...
-* If I tunnel all (standard) request headers to the Navision Service the service responds with a 404. I need to investigate why the Navision service behaves like that and which HTTP header is causing the 404.
-* When the Navision service gets invoked from AWS I get a certificate error (RemoteCertificateNameMismatch). I have disabled the certificate check, but this needs to be fixed before going live.
-* For a stable route domain naming register your own API Gateway with a custom domain to have more control over the domain/URL.
-* At the moment EVERY call to the Navision service works. This has to be tuned down and maybe even whitelisted.
+  **Solution**
+  The solution that works I've found on the following web page: https://aws.amazon.com/de/blogs/developer/handling-arbitrary-http-requests-in-amazon-api-gateway/
+  You need to create a special /{proxy} resource which handles the requests to the "sub path".
+  The following query now works: https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/accounts?$top=10
+  Now I have a new problem caused by the big result set that get's returned when not specifying a limit on the accounts resource (see 6.)
+2. [ ] If I tunnel all (standard) request headers to the Navision Service the service responds with a 404. I need to investigate why the Navision service behaves like that and which HTTP header is causing the 404.
+3. [ ] When the Navision service gets invoked from AWS I get a certificate error (RemoteCertificateNameMismatch). I have disabled the certificate check, but this needs to be fixed before going live.
+4. [ ] For a stable route domain naming register your own API Gateway with a custom domain to have more control over the domain/URL.
+5. [ ] At the moment EVERY call to the Navision service works. This has to be tuned down and maybe even whitelisted.
+6. [ ] The resultset is too big for certain requests and AWS Lambda throws an error: Response payload size exceeded maximum allowed payload size (6291556 bytes) 
