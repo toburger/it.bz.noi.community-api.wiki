@@ -20,4 +20,8 @@ There are some things to consider/fix:
 
 5. [ ] At the moment EVERY call to the Navision service works. This has to be tuned down and maybe even whitelisted.
 
-6. [ ] The resultset is too big for certain requests and AWS Lambda throws an error: Response payload size exceeded maximum allowed payload size (6291556 bytes) 
+6. [ ] The result set is too big for certain requests (https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/accounts) and AWS Lambda throws an internal error: Response payload size exceeded maximum allowed payload size (6291556 bytes) 
+   <br>**Solution**     
+   Looks like there exists no solution and this is a hard limit of the AWS Lambda response. See: https://stackoverflow.com/a/46298295/2090109 and https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html    
+   We are talking about a response size of 6 MBs, which is way too big for any sensible REST call!    
+   *I will not fix this "error", instead I will return a 413 HTTP response if the response size is over a certain threshold value, telling the consumer that the response size is too big.*
