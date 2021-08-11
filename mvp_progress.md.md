@@ -1,6 +1,6 @@
 # MVP: Progress
 
-The service is now [working](https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/).
+The service is now [working](https://dwk7r85c2k.execute-api.eu-central-1.amazonaws.com/Prod/).
 
 There are some things to consider/fix:
 
