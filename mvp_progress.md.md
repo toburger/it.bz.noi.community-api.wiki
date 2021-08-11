@@ -9,7 +9,7 @@ There are some things to consider/fix:
   <br>**Solution**    
   The solution that works I've found on the following [web page](https://aws.amazon.com/de/blogs/developer/handling-arbitrary-http-requests-in-amazon-api-gateway/)    
   You need to create a special `/{proxy+}` resource which handles the requests to the "sub path".    
-  The following [query](https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/accounts?$top=10) now works    
+  The following [query](https://dwk7r85c2k.execute-api.eu-central-1.amazonaws.com/Prod/accounts?$top=10) now works    
   Now I have a new problem caused by the big result set that get's returned when not specifying a limit on the accounts resource (see #6)
 
 2. [x] If I tunnel all (standard) request headers to the Navision Service the service responds with a 404. I need to investigate why the Navision service behaves like that and which HTTP header is causing the 404.     
