@@ -8,7 +8,7 @@ There are some things to consider/fix:
   A call to a sub path gives a "Missing Authentication Token" error. I think it is because the sub path is not handled by the function...    
   <br>**Solution**    
   The solution that works I've found on the following [web page](https://aws.amazon.com/de/blogs/developer/handling-arbitrary-http-requests-in-amazon-api-gateway/)    
-  You need to create a special /{proxy} resource which handles the requests to the "sub path".    
+  You need to create a special `/{proxy+}` resource which handles the requests to the "sub path".    
   The following [query](https://jes8u0qin8.execute-api.eu-central-1.amazonaws.com/Prod/accounts?$top=10) now works    
   Now I have a new problem caused by the big result set that get's returned when not specifying a limit on the accounts resource (see #6)
 
